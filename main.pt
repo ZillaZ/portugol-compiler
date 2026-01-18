@@ -1,0 +1,145 @@
+programa
+{
+    // Imports (testing external symbol resolution)
+    inclua biblioteca Matematica --> mat
+    inclua biblioteca Tipos --> tp
+
+    // Global Constants and Variables (testing scope)
+    const real PI = 3.14159
+    inteiro contador_global = 0
+
+    // ---------------------------------------------------------
+    // Function: Simple return value
+    // ---------------------------------------------------------
+    funcao real calcular_area_circulo(real raio)
+    {
+        retorne PI * mat.potencia(raio, 2.0)
+    }
+
+    // ---------------------------------------------------------
+    // Function: Recursion (Testing Stack)
+    // ---------------------------------------------------------
+    funcao inteiro fatorial(inteiro n)
+    {
+        se (n <= 1)
+        {
+            retorne 1
+        }
+        senao
+        {
+            retorne n * fatorial(n - 1)
+        }
+    }
+
+    // ---------------------------------------------------------
+    // Procedure: Pass by Reference (&) vs Value
+    // ---------------------------------------------------------
+    funcao vazio teste_referencia(inteiro &ref, inteiro val)
+    {
+        ref = ref + 10  // This should change the variable outside
+        val = val + 10  // This should NOT change the variable outside
+    }
+
+    // ---------------------------------------------------------
+    // MAIN ENTRY POINT
+    // ---------------------------------------------------------
+    funcao inicio()
+    {
+        escreva("--- INICIANDO TESTE DO COMPILADOR ---\n")
+
+        // 1. DECLARATION & TYPES
+        inteiro i = 10
+        real r = 5.5
+        caracter c = 'A'
+        cadeia s = "Portugol"
+        logico b = verdadeiro
+
+        // 2. ARITHMETIC & CASTING
+        real resultado_calc = (i * r) + (10 % 3)
+        escreva("Calculo aritmetico (57.5?): ", resultado_calc, "\n")
+
+        // 3. CONDITIONALS (Se / Senao / Senao Se)
+        escreva("\n--- Teste Condicional ---\n")
+        se (b == falso)
+        {
+            escreva("Erro: Logica falhou.\n")
+        }
+        senao se (i < 5)
+        {
+            escreva("Erro: i nao e menor que 5.\n")
+        }
+        senao
+        {
+            escreva("Sucesso: Condicional funcionou.\n")
+        }
+
+        // 4. SWITCH CASE (Escolha)
+        escreva("\n--- Teste Escolha ---\n")
+        escolha (c)
+        {
+            caso 'B':
+                escreva("Caso B (Nao deve aparecer)\n")
+                pare
+            caso 'A':
+                escreva("Sucesso: Caso A detectado\n")
+                pare
+            caso contrario:
+                escreva("Caso Contrario (Nao deve aparecer)\n")
+        }
+
+        // 5. LOOPS (Para / Enquanto / Faca)
+        escreva("\n--- Teste Lacos ---\n")
+        
+        // Loop Para
+        escreva("Para: ")
+        para (inteiro j = 0; j < 3; j++)
+        {
+            escreva(j, " ")
+        }
+        escreva("\n")
+
+        // Loop Enquanto
+        escreva("Enquanto: ")
+        inteiro k = 3
+        enquanto (k > 0)
+        {
+            escreva(k, " ")
+            k--
+        }
+        escreva("\n")
+
+        // Loop Faca-Enquanto
+        escreva("Faca-Enquanto:Executou 1 vez")
+        faca
+        {
+            // Nada, apenas testa a estrutura
+        } enquanto (falso)
+        escreva("\n")
+
+        // 6. VECTORS AND MATRICES
+        escreva("\n--- Teste Arrays ---\n")
+        inteiro vetor[3]
+        vetor[0] = 10
+        vetor[1] = 20
+        vetor[2] = 30
+        escreva("Vetor[1] (20?): ", vetor[1], "\n")
+
+        inteiro matriz[2][2]
+        matriz[0][0] = 1
+        matriz[1][1] = 9
+        escreva("Matriz[1][1] (9?): ", matriz[1][1], "\n")
+
+        // 7. FUNCTIONS & RECURSION
+        escreva("\n--- Teste Funcoes ---\n")
+        escreva("Fatorial de 5 (120?): ", fatorial(5), "\n")
+        
+        // 8. POINTERS/REFERENCE TEST
+        inteiro var_ref = 5
+        inteiro var_val = 5
+        teste_referencia(var_ref, var_val)
+        escreva("Passagem por Referencia (15?): ", var_ref, "\n")
+        escreva("Passagem por Valor (5?): ", var_val, "\n")
+
+        escreva("\n--- FIM DO TESTE ---\n")
+    }
+}

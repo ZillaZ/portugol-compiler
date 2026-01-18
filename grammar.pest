@@ -1,0 +1,69 @@
+WHITESPACE                   = _{ " " | NEWLINE | "\x09" | "\t" }
+program                      =  { "programa" ~ "{" ~ expr ~ "}" }
+comment                      = @{ "//" ~ (!NEWLINE ~ ANY)* }
+name                         = @{ (!ASCII_DIGIT ~ (ASCII_ALPHANUMERIC | "_")+) }
+expr                         =  { s_expr* }
+s_expr                       = _{ comment | variable_declaration | import | function | for_loop | while_loop | do_while | if | switch_case | function_call | assignment | overloaded_operation | break | return }
+do_while                     =  { "faca" ~ "{" ~ expr ~ "}" ~ "enquanto" ~ "(" ~ value ~ ")" }
+while_loop                   =  { "enquanto" ~ "(" ~ value ~ ")" ~ "{" ~ expr ~ "}" }
+overloaded_operation         =  { prefix_overloaded_operation | postfix_overloaded_operation }
+prefix_overloaded_operation  =  { overloaded_operator ~ value }
+postfix_overloaded_operation =  { value ~ overloaded_operator }
+overloaded_operator          =  { add | sub }
+add                          =  { "++" }
+sub                          =  { "--" }
+for_loop                     =  { "para" ~ "(" ~ (variable_declaration | name)? ~ ";" ~ value? ~ ";" ~ s_expr? ~ ")" ~ "{" ~ expr ~ "}" }
+break                        =  { "pare" }
+switch_case                  =  { "escolha" ~ "(" ~ value ~ ")" ~ "{" ~ case* ~ default_case ~ "}" }
+case                         =  { "caso" ~ (!"contrario" ~ value) ~ ":" ~ expr }
+default_case                 =  { "caso" ~ "contrario" ~ ":" ~ expr }
+assignment                   =  { name ~ array_type? ~ "=" ~ value }
+if                           =  { "se" ~ "(" ~ value ~ ")" ~ "{" ~ expr ~ "}" ~ (else | else_if)? }
+else                         =  { "senao" ~ "{" ~ expr ~ "}" }
+else_if                      =  { "senao" ~ "se" ~ "(" ~ value ~ ")" ~ "{" ~ expr ~ "}" ~ (else | else_if)? }
+function                     =  { "funcao" ~ datatype? ~ name ~ "(" ~ (parameter ~ ("," ~ parameter)*)? ~ ")" ~ "{" ~ expr ~ "}" }
+return                       =  { "retorne" ~ value }
+parameter                    =  { datatype ~ name }
+import                       =  { "inclua" ~ "biblioteca" ~ name ~ "-->" ~ name }
+variable_declaration         =  { variable_modifier? ~ datatype ~ name ~ array_type? ~ ("=" ~ value)? }
+array_type                   =  { ("[" ~ value ~ "]")+ }
+variable_modifier            =  { const }
+const                        =  { "const" }
+datatype                     =  { (void_datatype | real_datatype | integer_datatype | bool_datatype | char_datatype | text_datatype) ~ reference? }
+reference                    =  { "&" }
+real_datatype                =  { "real" }
+integer_datatype             =  { "inteiro" }
+bool_datatype                =  { "logico" }
+char_datatype                =  { "caracter" }
+text_datatype                =  { "cadeia" }
+void_datatype                =  { "vazio" }
+value                        =  { (unary_operation | binary_operation | function_call | name | real | integer | char | text | bool) ~ array_type? }
+char                         =  { "'" ~ ANY ~ "'" }
+function_call                =  { name ~ ("." ~ name)* ~ "(" ~ (value ~ ("," ~ value)*)? ~ ")" }
+binary_operation             =  { ((unary_operation | function_call | text | real | integer | bool | name) | "(" ~ value ~ ")") ~ (binary_operator | boolean_operator) ~ ((unary_operation | function_call | text | real | integer | bool | name) | "(" ~ value ~ ")") }
+binary_operator              =  { plus | minus | mul | mod | real_div | integer_div }
+boolean_operator             =  { and | eq | neq | gte | lte | gt | lt | or | xor }
+and                          =  { "&&" }
+eq                           =  { "==" }
+neq                          =  { "!=" }
+gt                           =  { ">" }
+lt                           =  { "<" }
+gte                          =  { ">=" }
+lte                          =  { "<=" }
+or                           =  { "||" }
+xor                          =  { "^" }
+plus                         =  { "+" }
+mul                          =  { "*" }
+mod                          =  { "MOD" | "%" }
+real_div                     =  { "/" }
+integer_div                  =  { "\\" }
+unary_operation              =  { unary_operator ~ value }
+unary_operator               =  { minus | not }
+minus                        =  { "-" }
+not                          =  { "nao" }
+integer                      =  { ASCII_DIGIT+ }
+real                         =  { ASCII_DIGIT+ ~ "." ~ ASCII_DIGIT+ }
+text                         =  { "\"" ~ (!(!"\\" ~ "\"") ~ ANY)* ~ "\"" }
+bool                         =  { true | false }
+true                         =  { "VERDADEIRO" | "verdadeiro" }
+false                        =  { "FALSE" | "false" }
